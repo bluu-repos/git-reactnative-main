@@ -1,0 +1,107 @@
+import { FontAwesome5 } from '@expo/vector-icons'
+import { Formik } from 'formik'
+import React, { createRef, useState } from 'react'
+import { Pressable, View } from 'react-native'
+import { useSelector } from 'react-redux'
+import * as Yup from 'yup'
+import { PhButton } from '../../phTemplates/buttons'
+import { PhRow, PhScrollView } from '../../phTemplates/containers'
+import { colors, measures } from '../../phTemplates/PhStyles'
+import { PhText } from '../../phTemplates/typography'
+
+export default function RegisterPetFurScreen(props) {
+    const screenTitle = 'Qual a pelagem do seu pet?'
+
+    const [isSubmitting, setSubmitting] = useState(false)
+
+    const session = useSelector(state => state.SessionReducer)
+
+    const { petRegisterForm } = props.route?.params
+
+    const validationSchema = Yup.object().shape({
+        fur: Yup.string().required('Selecione a pelagem do seu pet')
+    })
+
+    var formRef = createRef()
+
+    const furs = [
+        {
+            key: 'short',
+            value: 'Curto'
+        },
+        {
+            key: 'medium',
+            value: 'Médio'
+        },
+        {
+            key: 'long',
+            value: 'Longo'
+        }
+    ]
+
+    const handleContinue = async (values) => {
+        try {
+            setSubmitting(true)
+            let params = { petRegisterForm: { ...petRegisterForm, ...values } }
+            console.log({ params })
+            props.navigation.navigate('RegisterPetDescription', params)
+        } catch (error) {
+            console.log('ERRO NO HANDLE DA RegisterPetFurScreen:', error)
+        } finally {
+            setSubmitting(false)
+        }
+    }
+
+    return (
+        <Formik
+            validationSchema={validationSchema}
+            validateOnMount={true}
+            innerRef={p => {
+                if (p) {
+                    formRef = p
+                }
+            }}
+            initialValues={
+                session?.pet ?
+                    {
+                        fur: session?.pet?.fur
+                    } : {}
+            }>
+            {
+                (formProps) => (
+                    <PhScrollView {...props} scrollViewProps={{ scrollEnabled: false }}>
+                        <PhText pagetitle style={{ marginHorizontal: measures.xSpace, marginTop: measures.ySpace }}>{screenTitle}</PhText>
+                        {
+                            furs.map((elem, index) => (
+                                <Pressable key={index} onPress={() => formProps.setFieldValue('fur', elem.key)}>
+                                    <PhRow noFlex key={index} style={{
+                                        paddingVertical: measures.ySpace,
+                                        marginHorizontal: measures.xSpace,
+                                        borderBottomWidth: 1,
+                                        borderColor: colors.BORDER_COLOR
+                                    }}>
+                                        <PhText paragraph>{elem.value}</PhText>
+                                        {
+                                            formProps.values.fur == elem.key ?
+                                                <FontAwesome5 name={'check'} color={colors.primary} size={15} />
+                                                : null
+                                        }
+                                    </PhRow>
+                                </Pressable>
+                            ))
+                        }
+                        <View style={{ flex: 1 }} ></View>
+                        <PhButton
+                            gradient
+                            onPress={() => handleContinue(formProps.values)}
+                            disabled={!formProps.isValid}
+                            onPressDisabled={() => formProps.setFieldTouched('fur')}
+                            loading={isSubmitting}
+                            containerStyle={{ marginBottom: measures.bottomSpace }}>
+                            Continuar
+                        </PhButton>
+                    </PhScrollView>
+                )}
+        </Formik>
+    )
+}

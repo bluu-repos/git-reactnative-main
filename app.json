@@ -1,0 +1,90 @@
+{
+  "expo": {
+    "name": "Bluu",
+    "scheme": "bluu",
+    "slug": "bluu-reactnative-user",
+    "version": "1.3.5",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "light",
+    "splash": {
+      "image": "./assets/splash.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#ffffff"
+    },
+    "updates": {
+      "fallbackToCacheTimeout": 0
+    },
+    "assetBundlePatterns": [
+      "**/*"
+    ],
+    "ios": {
+      "buildNumber": "111",
+      "supportsTablet": false,
+      "bundleIdentifier": "us.bluu",
+      "infoPlist": {
+        "CFBundleShortVersionString": "1.3.5",
+        "NSCameraUsageDescription": "Precisamos das permissões de acesso à sua camera para que você possa tirar a foto de seu pet",
+        "NSPhotoLibraryUsageDescription": "Precisamos acessar sua galeria de fotos para que você possa escolher a foto de seu pet",
+        "NSUserTrackingUsageDescription": "This identifier will be used to deliver personalized ads to you."
+      },
+      "entitlements": {
+        "com.apple.developer.icloud-container-identifiers": [
+          "iCloud.container.bluu"
+        ],
+        "com.apple.developer.ubiquity-container-identifiers": [
+          "iCloud.container.bluu"
+        ],
+        "com.apple.developer.icloud-services": [
+          "CloudDocuments"
+        ]
+      }
+    },
+    "android": {
+      "package": "us.bluu.androidapp",
+      "versionCode": 111,
+      "permissions": [
+        "CAMERA",
+        "READ_EXTERNAL_STORAGE",
+        "WRITE_EXTERNAL_STORAGE",
+        "AD_ID"
+      ],
+      "googleServicesFile": "./google-services.json",
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/adaptive-icon.png"
+      }
+    },
+    "web": {
+      "favicon": "./assets/favicon.png"
+    },
+    "extra": {
+      "eas": {
+        "projectId": "d4088107-96cd-49bc-899e-d73ba39e1692"
+      }
+    },
+    "plugins": [
+      "./injectedAndroidConfig",
+      "react-native-iap",
+      [
+        "react-native-fbsdk-next",
+        {
+          "appID": "1056095178878321",
+          "clientToken": "1fd02c9bf0528deca976b6a9b1b62501",
+          "displayName": "Bluu",
+          "scheme": "fb1056095178878321",
+          "advertiserIDCollectionEnabled": true,
+          "autoLogAppEventsEnabled": true,
+          "isAutoInitEnabled": true,
+          "iosUserTrackingPermission": "This identifier will be used to deliver personalized ads to you."
+        }
+      ],
+      [
+        "expo-tracking-transparency",
+        {
+          "userTrackingPermission": "This identifier will be used to deliver personalized ads to you."
+        }
+      ],
+      "expo-font"
+    ]
+  }
+}
